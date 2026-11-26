@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Network outages and repeating wall patterns · Dhanvi Jignesh Shah</title>
+  <meta name="description" content="Interactive Discrete Structures assignment: spanning trees under two link failures, and a recurrence for repeating brick walls." />
+  <meta name="author" content="Dhanvi Jignesh Shah" />
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:ital,wght@0,400;0,500;1,400&family=IBM+Plex+Sans:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta property="og:title" content="Network outages and repeating wall patterns" />
+  <meta property="og:description" content="Live simulations of spanning trees and repeating brick-wall recurrences." />
+</head>
+<body>
+  <a class="skip" href="#intro">Skip to content</a>
+  <header class="nav">
+    <a class="brand" href="#intro">
+      <svg class="brand-mark" viewBox="0 0 34 34" aria-hidden="true">
+        <rect width="34" height="34" rx="8" fill="#1a1612"/>
+        <path d="M17 6 L26 11 L26 23 L17 28 L8 23 L8 11 Z" fill="none" stroke="#7ed0d8" stroke-width="1.6"/>
+        <rect x="11" y="14" width="5" height="4" fill="#c24d22"/>
+        <rect x="17" y="14" width="6" height="4" fill="#e08a5c"/>
+      </svg>
+      Discrete Structures
+    </a>
+    <nav class="nav-links">
+      <a href="#intro">Intro</a>
+      <a href="#problems">Problems</a>
+      <a href="#network">Network lab</a>
+      <a href="#walls">Wall lab</a>
+      <a href="#applications">Applications</a>
+    </nav>
+    <span class="chip">F2025A7PS0454U</span>
+  </header>
+
+  <section class="hero" id="intro">
+    <div>
+      <div class="kicker">BITS Pilani, Dubai Campus · Discrete Structures for Computer Science</div>
+      <h1>Network outages and repeating wall patterns.</h1>
+      <p class="lede">
+        Two questions, two live solvers. The first asks what a seven-site network still has
+        after two cables fail together. The second asks how many brick panels of width 12
+        can repeat from top to bottom without lining up a crack.
+      </p>
+      <div class="meta-row">
+        <span class="meta-pill">Name: Dhanvi Jignesh Shah</span>
+        <span class="meta-pill">Instructor: Professor Soorya</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg id="hero-svg" class="life-svg"></svg>
+    </div>
+  </section>
+
+  <section id="objectives">
+    <div class="section-head">
+      <div class="kicker">Learning objectives</div>
+      <h2>What the two programs are for.</h2>
+      <p class="muted">
+        Each solver is the same algorithm as the Python in the report, running here in the browser
+        so a spanning tree or a wall count can be inspected instead of only read.
+      </p>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <article class="card">
+        <span class="tag tag-steel">CLO 3 · spanning trees</span>
+        <h3>Judge the network after two failures.</h3>
+        <p>Count the wiring layouts that still connect every site, and find the cost of the cheapest one. Comparing those two numbers shows which links matter for choice, and which matter for budget.</p>
+      </article>
+      <article class="card">
+        <span class="tag tag-brick">CLO 4 · recurrences</span>
+        <h3>Remember the first row as well as the last.</h3>
+        <p>A wall of 2- and 3-bricks cannot be counted from height alone. The recurrence stores the shape of the current row, then tests the seam against the first row so a repeating panel is only counted when it actually closes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="problems">
+    <div class="section-head">
+      <div class="kicker">The assignment</div>
+      <h2>Two problems, stated plainly.</h2>
+    </div>
+    <div class="grid-2" style="margin-top:18px">
+      <article class="card">
+        <span class="tag tag-steel">Problem 1</span>
+        <h3>Spanning trees under two link failures</h3>
+        <p>Figure 1 is a seven-site network with twelve labelled costs. Exactly two distinct links fail. All surviving links may be used to reconnect.</p>
+        <p><b>a)</b> Which pairs leave the fewest spanning trees? Report the minimum count and every pair that attains it.</p>
+        <p><b>b)</b> Which pair gives the greatest increase in the cost of a minimum spanning tree? Report the new cost and the increase over the intact network.</p>
+        <div class="stat-row">
+          <div class="stat"><b>320</b><span>intact trees</span></div>
+          <div class="stat"><b>55</b><span>fewest after two failures</span></div>
+          <div class="stat"><b>121</b><span>worst MST cost</span></div>
+        </div>
+      </article>
+      <article class="card">
+        <span class="tag tag-brick">Problem 2</span>
+        <h3>Recurrence for repeating brick walls</h3>
+        <p>A panel of width 12 is built from horizontal 2- and 3-bricks. Adjacent rows must have disjoint internal joints. The panel repeats vertically, so the last row must also fit the first.</p>
+        <p><b>a)</b> What recurrence counts valid repeating panels of height h? Define the state, the start, and the closing condition.</p>
+        <p><b>b)</b> How many valid panels are there at heights 99 and 100? Explain why the parity of the height matters.</p>
+        <div class="stat-row">
+          <div class="stat"><b>0</b><span>height 99</span></div>
+          <div class="stat"><b>18</b><span>height 2</span></div>
+          <div class="stat"><b>7.64×10²⁵</b><span>height 100</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <div class="lab" id="network">
+    <div class="lab-head">
+      <div>
+        <div class="kicker">Live simulation · Problem 1</div>
+        <h2>Fail two cables. Watch the trees that remain.</h2>
+        <p class="hint">Python on the left is the report program. The right pane is that program’s output, computed live from the same Union-Find enumeration of 924 six-link layouts.</p>
+      </div>
+      <div class="lab-controls">
+        <button class="btn" id="run-net">Run Python simulation</button>
+        <button class="btn secondary" id="step-kruskal">Step Kruskal</button>
+        <button class="btn secondary" id="reset-net">Restore all links</button>
+      </div>
+    </div>
+    <div class="split">
+      <div class="code-pane">
+        <div class="pane-bar"><span>python/spanning_trees.py</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <pre class="code" id="net-code">Loading Python source…</pre>
+      </div>
+      <div class="out-pane">
+        <div class="pane-bar"><span>output · live</span><span>CPython-equivalent in-browser</span></div>
+        <pre class="terminal" id="net-term">Press “Run Python simulation” to print intact counts, the 18-way tie at 55 trees, and the unique cost spike to 121.
+
+Click two cables on the graph below to recompute surviving trees and the cheapest repair.</pre>
+      </div>
+    </div>
+    <div class="viz-wrap">
+      <div class="toolbar" style="margin-bottom:12px">
+        <button class="btn brick" id="preset-fewest">Preset AB + AC</button>
+        <button class="btn brick" id="preset-cost">Preset AC + EG</button>
+        <button class="btn secondary" id="preset-samecost">Preset CD + CF</button>
+        <span class="hint" id="failed-hint"></span>
+      </div>
+      <div class="viz-grid">
+        <div class="panel">
+          <h3>Seven-site network</h3>
+          <p class="hint">Outer hexagon A–B–E–G–F–C with every site also joined to the core D. Click a cable to fail it.</p>
+          <svg id="network-svg" class="network-svg" role="img" aria-label="Interactive seven site network"></svg>
+          <p class="hint" id="live-verdict"></p>
+        </div>
+        <div class="panel" id="net-tabs">
+          <div class="tabs">
+            <button class="tab active" data-tab="metrics">Results</button>
+            <button class="tab" data-tab="counts">Tree-count chart</button>
+            <button class="tab" data-tab="costs">Cost-increase chart</button>
+            <button class="tab" data-tab="ties">18 tied pairs</button>
+            <button class="tab" data-tab="verify">Verification</button>
+          </div>
+          <div data-panel="metrics">
+            <div class="metrics" id="net-metrics">
+              <div class="metric"><b data-m="pair">none</b><span>failed pair</span></div>
+              <div class="metric good"><b data-m="trees">320</b><span>surviving spanning trees</span></div>
+              <div class="metric gold"><b data-m="cost">93</b><span>cheapest surviving tree</span></div>
+              <div class="metric"><b data-m="increase">+0</b><span>increase over intact MST</span></div>
+            </div>
+            <p class="hint" style="margin-top:12px">Intact MST is 93. Losing CD and CF also leaves 55 trees but does not raise the cost. Losing AC and EG is the unique maximum.</p>
+          </div>
+          <div data-panel="counts" hidden>
+            <p class="hint">All 66 outage pairs, sorted by surviving trees. Brick bars are the 18 pairs at 55. The red bar is AC, EG.</p>
+            <div class="chart" id="count-chart"></div>
+          </div>
+          <div data-panel="costs" hidden>
+            <p class="hint">Increase in MST cost relative to the intact network. Green means the cheapest tree is unchanged.</p>
+            <div class="chart" id="cost-chart"></div>
+          </div>
+          <div data-panel="ties" hidden>
+            <p class="hint">Pick any outer site and remove any two of its three incident links. That is exactly the minimizing set.</p>
+            <div class="table-wrap" id="tie-table"></div>
+          </div>
+          <div data-panel="verify" hidden>
+            <p class="hint">Hand check for AB and AC: site A is forced onto AD. The remaining path B–E–G–F–C with spokes to D has Laplacian cofactors 2, 5, 13, 34, 55.</p>
+            <div class="matrix">d0 = 1
+d1 = 2
+di = a_i d_{i-1} − d_{i-2}
+successive determinants: 2, 5, 13, 34, 55
+
+Lower bound for AC + EG:
+C needs 28 or 31, G needs 23 or 27,
+plus 16+17+18+19 = 121, attained by
+CD, DG, AB, BD, DE, DF.
+Intact MST 93, so the increase is 28.</div>
+            <ul class="check-list">
+              <li>Enumeration of 924 candidates reproduces 320 intact trees.</li>
+              <li>Matrix-tree theorem agrees with the count of 55 for AB, AC.</li>
+              <li>Kruskal on the surviving graph matches every outage-pair MST from the tree list.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lab" id="walls">
+    <div class="lab-head">
+      <div>
+        <div class="kicker">Live simulation · Problem 2</div>
+        <h2>Grow a wall one row at a time, then close the seam.</h2>
+        <p class="hint">Twelve row patterns of width 12. Nine undirected compatibility edges. The recurrence stores the last row; the first row is remembered until the panel wraps.</p>
+      </div>
+      <div class="lab-controls">
+        <button class="btn brick" id="run-wall">Run Python simulation</button>
+        <button class="btn secondary" id="preset-open">Check W(9, 3) = 8</button>
+        <button class="btn secondary" id="stack-edge">Stack 222222 / 32223</button>
+      </div>
+    </div>
+    <div class="split">
+      <div class="code-pane">
+        <div class="pane-bar"><span>python/repeating_walls.py</span><span class="dots"><i></i><i></i><i></i></span></div>
+        <pre class="code" id="wall-code">Loading Python source…</pre>
+      </div>
+      <div class="out-pane">
+        <div class="pane-bar"><span>output · live</span><span>BigInt recurrence, identical digits</span></div>
+        <pre class="terminal" id="wall-term">Press “Run Python simulation” to print the open-wall check and the repeating counts at heights 2, 4, 6, 99 and 100.
+
+The height-100 value has 26 digits. JavaScript BigInt keeps every one of them, as Python integers do.</pre>
+      </div>
+    </div>
+    <div class="viz-wrap">
+      <div class="viz-grid">
+        <div class="panel">
+          <h3>Brick panel</h3>
+          <p class="hint" id="row-fit">Select two row patterns to test the mortar joints.</p>
+          <div class="wall-canvas-wrap"><canvas class="wall" id="wall-canvas" width="760" height="280"></canvas></div>
+          <div class="field">
+            <label for="wall-height">Height h</label>
+            <input id="wall-height" type="range" min="1" max="100" value="4" />
+            <input id="wall-height-num" type="number" min="1" max="100" value="4" />
+          </div>
+          <div class="metrics" id="wall-count"></div>
+          <p class="hint" id="parity-note"></p>
+        </div>
+        <div class="panel" id="wall-tabs">
+          <div class="tabs">
+            <button class="tab active" data-tab="patterns">12 patterns</button>
+            <button class="tab" data-tab="graph">Compatibility graph</button>
+            <button class="tab" data-tab="verify">Verification</button>
+          </div>
+          <div data-panel="patterns">
+            <p class="hint">Click one pattern, then another. Green border means disjoint joints; red means a through-crack.</p>
+            <div class="patterns" id="patterns"></div>
+          </div>
+          <div data-panel="graph" hidden>
+            <p class="hint">One edge, one six-vertex path, one three-leaf star. Every component is bipartite, which is why odd height cannot close.</p>
+            <svg id="compat-svg" class="compat-svg"></svg>
+          </div>
+          <div data-panel="verify" hidden>
+            <p class="hint">Independent even-height formula for h = 2k: 2(1 + 3ᵏ + Sₖ), where Sₖ = 5Sₖ₋₁ − 6Sₖ₋₂ + Sₖ₋₃, S₀=3, S₁=5, S₂=13.</p>
+            <div class="matrix">B = [ 1 1 0 ]
+    [ 1 2 1 ]
+    [ 0 1 2 ]
+char poly: x³ − 5x² + 6x − 1
+S_k traces B^k on the odd path vertices.
+
+h=2  → 18
+h=4  → 46
+h=6  → 132
+h=99 → 0
+h=100 → 76426602388998342006278526</div>
+            <ul class="check-list">
+              <li>Open-wall check reproduces W(9, 3) = 8.</li>
+              <li>Closed form at k = 50 agrees digit for digit with the row-by-row recurrence.</li>
+              <li>Odd height is predicted to be zero before the program runs, by 2-colouring.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="applications">
+    <div class="section-head">
+      <div class="kicker">Real-life applications</div>
+      <h2>The same numbers, used as a planner would use them.</h2>
+      <p class="muted">A tree count is the number of wiring layouts still available. An MST cost is the length of cable a crew must pull. A repeating-wall count is whether a prefabricated panel can tile a facade without a vertical crack at the copy seam.</p>
+    </div>
+    <div class="life">
+      <article class="life-card">
+        <header>
+          <span class="tag tag-steel">Campus sensor net</span>
+          <h3>Two ducts down, packets still have a tree.</h3>
+          <p class="hint" id="life-status"></p>
+        </header>
+        <div class="legend">
+          <span><i class="swatch" style="background:#7ed0d8"></i>backup tree</span>
+          <span><i class="swatch" style="background:#b42318"></i>failed duct</span>
+          <span><i class="swatch" style="background:#3dd68c"></i>live packet</span>
+        </div>
+        <svg id="life-net-svg" class="life-svg"></svg>
+        <div class="toolbar" style="padding:0 18px 18px">
+          <button class="btn" id="life-ac-eg">Protect AC &amp; EG</button>
+          <button class="btn secondary" id="life-ab-ac">Layout-poor AB &amp; AC</button>
+          <button class="btn secondary" id="life-intact">All links up</button>
+        </div>
+      </article>
+      <article class="life-card">
+        <header>
+          <span class="tag tag-brick">Prefabricated facade</span>
+          <h3>The copy seam is a neighbour of the first row.</h3>
+          <p class="hint">Move the height slider in the wall lab. Even heights can wrap; odd heights pass every internal check and still fail when the next copy is stacked.</p>
+        </header>
+        <svg id="facade-svg" class="life-svg"></svg>
+      </article>
+    </div>
+    <div class="notice">
+      If replacement length drives the decision, AC and EG are the pair to protect against simultaneous maintenance. If the planner wants as many alternative layouts as possible, the 18 tied pairs are the ones to flag instead. The wall count answers a geometric question only; brick strength is a separate check.
+    </div>
+  </section>
+
+  <footer>
+    <div>
+      Dhanvi Jignesh Shah · F2025A7PS0454U · BITS Pilani, Dubai Campus<br />
+      Discrete Structures for Computer Science · Professor Soorya
+    </div>
+    <div>
+      Sources: Project Euler 107 and 215 · Matrix Tree Theorem (MathWorld)<br />
+      Static site · Vercel / GitHub Pages ready · <span id="year"></span>
+    </div>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>

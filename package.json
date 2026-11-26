@@ -1,0 +1,14 @@
+{
+  "name": "discrete-structures-project",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Interactive Discrete Structures assignment: spanning trees under two link failures and repeating brick walls.",
+  "scripts": {
+    "start": "npx --yes serve -l 3847 -c-1 .",
+    "dev": "npx --yes serve -l 3847 -c-1 .",
+    "verify": "node scripts/verify.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
